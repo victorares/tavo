@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Tavo",
+    "slug": "tavo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "tavo",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tavo.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Tavo necesita el micrófono para transcribir la conversación y generar sugerencias.",
+        "NSSpeechRecognitionUsageDescription": "Tavo usa el reconocimiento de voz para transcribir lo que dice tu interlocutor.",
+        "NSLocationWhenInUseUsageDescription": "Tavo usa tu ubicación para detectar el contexto (carnicería, cafetería…) y adaptar las sugerencias."
+      }
+    },
+    "android": {
+      "package": "com.tavo.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-speech",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Tavo usa tu ubicación para detectar el contexto."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Tavo necesita el micrófono para transcribir conversaciones."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
